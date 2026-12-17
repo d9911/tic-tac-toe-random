@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="Tic Tac Random: a small board, four rules, a daily puzzle. Play against a friend or the computer, online or offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Tic Tac Random</title>
+  <link rel="icon" type="image/svg+xml" href="./src/assets/icons/icon.svg?v=8054b3430557cfbce30f8ad18ed8bd2f5a323a39f7daad006342514fe429cc25">
+  <link rel="apple-touch-icon" href="./src/assets/icons/apple-touch-icon.png?v=0a0286563f2d8c58cf55ce819a02b54bc597ededbaa4665a42623434774710e7">
+  <link rel="manifest" href="./src/pwa/manifest.webmanifest?v=e1e4ede6e0046acda3df4d81827186b9d558c80415fe67baf30bfa0f83a9c955">
+  <link rel="stylesheet" href="./src/styles/app.css?v=4f6ea1c29ca315c8465cb31c0a2f2ca07fde347f3c2d46c8d4def6c32f86e984">
+  <script defer src="./src/game/rules.js?v=6374d27a52da1698691f0eac195564872517d1bfd63ecc3b0afd65294b287c0c"></script>
+  <script defer src="./src/game/ai.js?v=513780a17b5af67ba208e0e836560762c6519695186361b7eff4657d518d0e19"></script>
+  <script defer src="./src/game/puzzles.js?v=c5df4d2e71574ef5faf7393fe2397e63442d4b1d592c9a3b956127366a0d1693"></script>
+  <script defer src="./src/storage.js?v=f0345d50cebde4c845799f126959eae1914b4312cfac645da4635998a399c305"></script>
+  <script defer src="./src/i18n.js?v=7eeb6dd3b66049632316bae0d1aee16ebeddd7eb20194c442693334f61aa3e8e"></script>
+  <script defer src="./src/game/audio.js?v=abb66b2bbe9b1ee03f91b57ba2ef044140c6a132ccb45697e770e879d7b81864"></script>
+  <script defer src="./src/pwa/app.js?v=bb87c8b1d677cd7916a8039c21f76e5da56e56014f7588df1e782aa2be5f582b"></script>
+  <script defer src="./src/main.js?v=6aa9b58362e70c83cd057de54d5a26d50638d8acff11d4e846e6c06af2de58af"></script>
+</head>
+<body>
+  <a class="skip-link" href="#board" data-i18n="skipBoard">Skip to the board</a>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Tic Tac Random">
+      <span class="brand-symbol" aria-hidden="true"><b>×</b><i>○</i></span>
+      <span>Tic Tac<br><strong>Random</strong></span>
+    </a>
+    <div class="preferences">
+      <div class="segmented languages" role="group" data-i18n-aria="language" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button>
+        <button type="button" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+        <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+      </div>
+      <div class="segmented themes" role="group" data-i18n-aria="theme" aria-label="Theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n-aria="light" aria-label="Light">☀</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n-aria="dark" aria-label="Dark">☾</button>
+        <button type="button" data-theme-choice="system" aria-pressed="true" data-i18n-aria="system" aria-label="System"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      </div>
+      <button class="sound-button" id="sound" type="button" aria-label="Sound off" aria-pressed="false">♪ <span data-i18n="soundOff">Sound off</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow" data-i18n="eyebrow">A pocket-sized board game</p><h1 id="page-title" data-i18n="headline">Your move.<br>Make it count.</h1><p class="lede" data-i18n="tagline">Three in a row. One little twist.</p></div>
+      <div class="intro-note"><span class="die" aria-hidden="true">⚄</span><p data-i18n="introNote">A new rule each round.<br>The next move is still yours.</p><button class="text-button" id="open-guide" type="button" data-i18n="howTo">How to play ↗</button></div>
+    </section>
+
+    <div class="workspace">
+      <section class="play-area" aria-label="Game" data-i18n-aria="game">
+        <div class="mode-tabs" role="group" aria-label="Game mode" data-i18n-aria="mode">
+          <button type="button" data-mode="random" aria-pressed="true"><span aria-hidden="true">⚄</span> <span data-i18n="modeRandom">Random</span></button>
+          <button type="button" data-mode="classic" aria-pressed="false"><span aria-hidden="true">#</span> <span data-i18n="modeClassic">Classic</span></button>
+          <button type="button" data-mode="daily" aria-pressed="false"><span aria-hidden="true">◷</span> <span data-i18n="modeDaily">Daily puzzle</span></button>
+        </div>
+        <div class="game-surface">
+          <div class="turn-row"><div class="turn-status" role="status" aria-live="polite" aria-atomic="true"><span id="turn-mark" class="turn-mark" aria-hidden="true">X</span><strong id="turn-label">Your move</strong></div><div class="turn-progress"><span class="move-count" id="move-count"></span><progress id="move-progress" aria-labelledby="move-count" max="9" value="0"></progress></div></div>
+          <div class="rule-strip" id="rule-strip"><span class="rule-icon" id="rule-icon" aria-hidden="true">↻</span><div><h2 id="rule-name">Random</h2><p id="rule-description"></p></div></div>
+          <div class="board-wrap"><div class="board" id="board" role="group" aria-label="Game board" data-i18n-aria="board">
+            <button type="button" class="cell" data-cell="0" tabindex="0" aria-label="A1, empty"><span class="cell-number" aria-hidden="true">1</span></button>
+            <button type="button" class="cell" data-cell="1" tabindex="-1" aria-label="B1, empty"><span class="cell-number" aria-hidden="true">2</span></button>
+            <button type="button" class="cell" data-cell="2" tabindex="-1" aria-label="C1, empty"><span class="cell-number" aria-hidden="true">3</span></button>
+            <button type="button" class="cell" data-cell="3" tabindex="-1" aria-label="A2, empty"><span class="cell-number" aria-hidden="true">4</span></button>
+            <button type="button" class="cell" data-cell="4" tabindex="-1" aria-label="B2, empty"><span class="cell-number" aria-hidden="true">5</span></button>
+            <button type="button" class="cell" data-cell="5" tabindex="-1" aria-label="C2, empty"><span class="cell-number" aria-hidden="true">6</span></button>
+            <button type="button" class="cell" data-cell="6" tabindex="-1" aria-label="A3, empty"><span class="cell-number" aria-hidden="true">7</span></button>
+            <button type="button" class="cell" data-cell="7" tabindex="-1" aria-label="B3, empty"><span class="cell-number" aria-hidden="true">8</span></button>
+            <button type="button" class="cell" data-cell="8" tabindex="-1" aria-label="C3, empty"><span class="cell-number" aria-hidden="true">9</span></button>
+          </div><span class="orbit-label" id="orbit-label" hidden data-i18n="orbitDirection">Outside ring ↻</span></div>
+          <p class="board-message" id="board-message" aria-live="polite"></p>
+          <div class="board-actions"><button class="quiet-button" type="button" id="undo" data-i18n="undo">Undo</button><button class="quiet-button" type="button" id="hint" data-i18n="hint">A little hint</button><button class="primary-button" type="button" id="new-round" data-i18n="newRound">New round <span aria-hidden="true">↗</span></button></div>
+          <div class="move-log"><span data-i18n="moves">Moves</span><ol id="moves" aria-label="Moves" data-i18n-aria="moves"></ol></div>
+          <p class="keyboard-note" data-i18n="keyboard">Arrow keys to explore · Enter to place · 1–9 for a square</p>
+        </div>
+      </section>
+
+      <aside class="table-side" aria-label="Table settings" data-i18n-aria="tableSettings">
+        <section class="setup-panel">
+          <p class="eyebrow" data-i18n="atTheTable">At the table</p>
+          <h2 data-i18n="whoIsPlaying">Who’s playing?</h2>
+          <div class="segmented opponent-options" role="group" aria-label="Opponent" data-i18n-aria="opponent">
+            <button type="button" data-opponent="cpu" aria-pressed="true" data-i18n="computer">Computer</button>
+            <button type="button" data-opponent="local" aria-pressed="false" data-i18n="twoPlayers">Two players</button>
+          </div>
+          <div id="computer-settings"><h3 data-i18n="chooseOpponent">Pick an opponent</h3><div class="opponents" role="group" aria-label="Computer level" data-i18n-aria="computerLevel">
+            <button type="button" data-level="easy" aria-pressed="false"><span class="opponent-face" aria-hidden="true">☺</span><span><strong data-i18n="levelEasy">Daydreamer</strong><small data-i18n="levelEasyNote">Picks a free square at random.</small></span><i aria-hidden="true">○</i></button>
+            <button type="button" data-level="smart" aria-pressed="true"><span class="opponent-face" aria-hidden="true">◉</span><span><strong data-i18n="levelSmart">Sidekick</strong><small data-i18n="levelSmartNote">Spots wins. Blocks trouble.</small></span><i aria-hidden="true">○</i></button>
+            <button type="button" data-level="expert" aria-pressed="false"><span class="opponent-face" aria-hidden="true">✳</span><span><strong data-i18n="levelExpert">The Thinker</strong><small data-i18n="levelExpertNote">Looks all the way to the end.</small></span><i aria-hidden="true">○</i></button>
+          </div><div class="mark-choice"><span data-i18n="yourMark">Your mark</span><div class="segmented" role="group" aria-label="Your mark" data-i18n-aria="yourMark"><button type="button" data-human="X" aria-pressed="true">X</button><button type="button" data-human="O" aria-pressed="false">O</button></div></div></div>
+          <p class="settings-note" id="settings-note" data-i18n="settingsNote">Changing a setting starts a fresh round.</p>
+        </section>
+        <section class="score-panel" aria-labelledby="score-heading"><div class="section-heading"><h2 id="score-heading" data-i18n="yourScore">Your score</h2><span id="score-scope" data-i18n="againstComputer">vs computer</span></div><div class="scores"><div><strong id="wins">0</strong><span data-i18n="wins">Wins</span></div><div><strong id="draws">0</strong><span data-i18n="draws">Draws</span></div><div><strong id="losses">0</strong><span data-i18n="losses">Losses</span></div></div><p id="daily-progress" class="daily-progress"></p><p id="local-progress" class="muted"></p></section>
+        <section class="rule-deck"><div class="section-heading"><h2 data-i18n="inTheDeck">In the rule deck</h2><span>04</span></div><ul id="rule-deck"><li><span aria-hidden="true">#</span><div><strong data-i18n="ruleClassic">Straight three</strong><p data-i18n="ruleClassicShort">The familiar three in a row.</p></div></li><li><span aria-hidden="true">▧</span><div><strong data-i18n="ruleBlocked">Mind the gap</strong><p data-i18n="ruleBlockedShort">One corner is out of play.</p></div></li><li><span aria-hidden="true">↯</span><div><strong data-i18n="ruleMisere">Three is trouble</strong><p data-i18n="ruleMisereShort">Make a line and you lose.</p></div></li><li><span aria-hidden="true">↻</span><div><strong data-i18n="ruleOrbit">Round we go</strong><p data-i18n="ruleOrbitShort">The outside ring moves after O.</p></div></li></ul></section>
+      </aside>
+    </div>
+
+    <section class="journal" aria-labelledby="journal-title"><div class="section-heading"><div><p class="eyebrow" data-i18n="recentlyPlayed">Recently played</p><h2 id="journal-title" data-i18n="roundJournal">A few rounds ago</h2></div><div class="journal-actions"><button class="text-button" id="export-progress" type="button" data-i18n="exportProgress">Save progress ↗</button><button class="text-button" id="import-progress" type="button" data-i18n="importProgress">Restore progress</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></div><p class="storage-note" id="storage-note" data-i18n="savedHere">Saved in this browser. Export a copy to take it elsewhere.</p><ul id="history" class="history-list"></ul></section>
+  </main>
+
+  <footer><span>Tic Tac Random · <a href="https://github.com/d9911">d9911</a></span><div class="offline-controls"><span id="offline-status" role="status"></span><button class="text-button" id="update-app" type="button" hidden data-i18n="updateApp">Update</button><button class="text-button" id="install-app" type="button" data-i18n="installApp">Install game</button></div><nav aria-label="Project" data-i18n-aria="project"><span id="version">2.0</span><a href="./LICENSE">MIT</a><a href="https://github.com/den9911/tic-tac-toe-random">GitHub ↗</a></nav></footer>
+  <div class="guide-invite" id="guide-invite" hidden><span data-i18n="firstVisit">First time at the table?</span><button type="button" class="text-button" id="invite-guide" data-i18n="showMe">Show me</button><button type="button" class="dismiss" id="dismiss-guide" aria-label="Dismiss" data-i18n-aria="dismiss">×</button></div>
+  <dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-heading"><p class="eyebrow" id="guide-step">01 / 04</p><button type="button" class="dismiss" data-close="guide-dialog" data-i18n-aria="close" aria-label="Close">×</button></div><div class="guide-art" id="guide-art" aria-hidden="true"></div><h2 id="guide-title"></h2><p id="guide-copy"></p><div class="dialog-actions"><button class="quiet-button" id="guide-prev" type="button" data-i18n="back">Back</button><button class="primary-button" id="guide-next" type="button" data-i18n="next">Next</button></div></dialog>
+  <dialog id="install-dialog" aria-labelledby="install-title"><div class="dialog-heading"><h2 id="install-title" data-i18n="installTitle">Keep a seat at the table</h2><button type="button" class="dismiss" data-close="install-dialog" data-i18n-aria="close" aria-label="Close">×</button></div><p data-i18n="installInstructions">Use your browser’s Install app option. On iPhone or iPad, use Share → Add to Home Screen. In Safari on Mac, use Add to Dock.</p><p data-i18n="installOfflineNote">Wait for “Ready offline” before disconnecting. Opening index.html from a downloaded folder also works, without installation.</p><button type="button" class="primary-button" data-close="install-dialog" data-i18n="gotIt">Got it</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to play. Для игры нужен JavaScript. 게임을 하려면 JavaScript를 켜세요. Activa JavaScript para jugar.</p></noscript>
+</body>
+</html>

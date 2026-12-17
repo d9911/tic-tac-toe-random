@@ -1,0 +1,7 @@
+{
+  "name": "tic-tac-random-browser-checks",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.66.0" }
+}
